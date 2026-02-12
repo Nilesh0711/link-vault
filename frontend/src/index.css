@@ -1,0 +1,164 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@500;700;800&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface: #fff8f4;
+    --paper: #ffffff;
+    --ink: #412b34;
+    --muted: #8a6575;
+    --line: #f1d5df;
+    --accent: #ff6f91;
+    --accent-strong: #f95f85;
+    --accent-soft: #ffe1ea;
+    --mint: #95e1d3;
+    --lemon: #fff2af;
+  }
+
+  body {
+    font-family: "Nunito", "Avenir Next", "Segoe UI", sans-serif;
+    @apply text-gray-900 antialiased;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(255, 111, 145, 0.16), transparent 30%),
+      radial-gradient(circle at 85% 14%, rgba(149, 225, 211, 0.14), transparent 28%),
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.35),
+        rgba(255, 255, 255, 0.35) 1px,
+        transparent 1px,
+        transparent 28px
+      ),
+      linear-gradient(180deg, #fff9f5 0%, #fff6fb 100%);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  .soft-shell {
+    position: relative;
+  }
+
+  .soft-shell::before {
+    content: "";
+    position: fixed;
+    width: 14rem;
+    height: 14rem;
+    border-radius: 999px;
+    top: -3rem;
+    right: -3rem;
+    background: radial-gradient(circle, rgba(255, 111, 145, 0.2), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: floaty 8s ease-in-out infinite;
+  }
+
+  .soft-shell::after {
+    content: "";
+    position: fixed;
+    width: 12rem;
+    height: 12rem;
+    border-radius: 999px;
+    bottom: -2rem;
+    left: -2rem;
+    background: radial-gradient(circle, rgba(149, 225, 211, 0.22), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: floaty 10s ease-in-out infinite reverse;
+  }
+
+  .btn-primary {
+    @apply px-5 py-3 text-white font-extrabold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    border-radius: 14px;
+    background: linear-gradient(140deg, #ff6f91 0%, #ff8fab 100%);
+    box-shadow: 0 8px 0 #d84d74;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--accent-strong) 0%, #ff7f9f 100%);
+  }
+
+  .btn-secondary {
+    @apply px-5 py-3 font-bold transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    border-radius: 14px;
+    background: #fff;
+    border: 2px solid #f4ccd9;
+    color: #71495b;
+  }
+
+  .btn-secondary:hover {
+    background: #fff3f8;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-2xl outline-none transition-all duration-200;
+    border: 2px solid var(--line);
+    background: #fffafc;
+  }
+
+  .input-field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(255, 111, 145, 0.18);
+  }
+
+  .card {
+    @apply rounded-3xl p-6;
+    background: var(--paper);
+    border: 2px solid var(--line);
+    box-shadow: 0 10px 0 rgba(113, 73, 91, 0.12);
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  }
+
+  .section-title {
+    @apply text-xs uppercase tracking-[0.2em] font-extrabold;
+    color: var(--muted);
+  }
+
+  .display-title {
+    font-family: "Fraunces", "Georgia", serif;
+    letter-spacing: -0.02em;
+  }
+
+  .soft-badge {
+    @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.15em];
+    background: linear-gradient(120deg, #ffedf3 0%, #f1fff9 100%);
+    color: #94526b;
+    border: 1px solid #f7cddd;
+  }
+
+  .soft-panel {
+    @apply rounded-3xl p-4;
+    border: 2px dashed #efcad9;
+    background: #fff9fc;
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
